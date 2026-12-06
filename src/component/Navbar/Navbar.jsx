@@ -23,7 +23,7 @@ const Navbar = () => {
                 <a href="/profile" className="flex items-center gap-1 hover:text-sky-500">
                     Profile
                 </a>
-                <a href="/login" className="hover:text-sky-500">Login</a>
+                <a href="/signin" className="hover:text-sky-500">Login</a>
                 <a href="/signup" className="hover:text-sky-500">Sign Up</a>
             </div>
 

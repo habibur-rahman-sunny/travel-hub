@@ -1,16 +1,43 @@
 import { getDestinations } from "../lib/data";
 import { Suspense } from "react";
 import DestinationCard from "@/component/UI/Card/DestinationCard";
+import { auth } from "../lib/auth";
+import { headers } from "next/headers";
+
 
 const DestinationList = async () => {
-    const destination = await getDestinations();
 
+    const { token } = await auth.api.getToken({
+        headers: await headers()
+    })
+    if (!token) {
+        toast.error("Please login first!");
+        return;
+    }
+    const destination = await getDestinations(token);
+
+    if (!Array.isArray(destination)) {
+        return (
+            <p className="col-span-full text-center text-sm text-gray-500 py-10 border border-dashed rounded-lg">
+                Unable to load destinations. Please login first!
+            </p>
+        );
+    }
+
+    if (destination.length === 0) {
+        return (
+            <p className="col-span-full text-center text-sm text-gray-500 py-10 border border-dashed rounded-lg">
+                No destinations found! Please add destination first!
+            </p>
+        );
+    }
     return destination.map((item) => (
         <DestinationCard key={item._id} item={item} />
     ));
 };
 
 const DestinationPage = async () => {
+
     return (
         <div className="w-full max-w-none px-10 py-8">
             <div className="mb-7">

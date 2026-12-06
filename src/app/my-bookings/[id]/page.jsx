@@ -1,10 +1,18 @@
+import { auth } from "@/app/lib/auth";
 import { getBookingDetails } from "@/app/lib/data";
+import { headers } from "next/headers";
 import { Suspense } from "react";
 
 const BookingDetails = async ({ params }) => {
     const { id } = await params;
-    const booking = await getBookingDetails(id);
-    console.log(booking);
+    const { token } = await auth.api.getToken({
+        headers: await headers()
+    })
+    if (!token) {
+        toast.error("Please login first!");
+        return;
+    }
+    const booking = await getBookingDetails(id, token);
 
     return (
         <div className="max-w-5xl mx-auto p-10">

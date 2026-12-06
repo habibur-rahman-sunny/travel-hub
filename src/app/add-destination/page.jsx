@@ -1,13 +1,34 @@
 "use client";
 import { Button, TextField, Label, Input, FieldError, Select, ListBox, TextArea } from "@heroui/react";
 import { addDestination } from "../lib/action";
+import { authClient } from "../lib/auth-client";
+import { toast } from "react-toastify";
 
 const AddDestinationPackage = () => {
 
-    const addDestinationWrapper = (formData) => {
-        const destinationData = Object.fromEntries(formData.entries());
-        return addDestination(destinationData)
-    };
+    // const addDestinationWrapper = async (formData) => {
+    //     const {data, error} = await authClient.token()
+    //     const destinationData = Object.fromEntries(formData.entries());
+    //     return addDestination({ destinationData, token: data.token });
+    // };
+
+    const addDestinationWrapper = async (formData) => {
+    const { data, error } = await authClient.token();
+
+
+    if (error || !data?.token) {
+        toast.error("Please login first to add a destination!");
+        return;
+    }
+
+    const destinationData = Object.fromEntries(formData.entries());
+    console.log(destinationData);
+
+    return addDestination({
+        destinationData,
+        token: data.token
+    });
+};
 
     return (
         <div className="min-h-screen bg-white p-6">

@@ -10,12 +10,15 @@
   },
   "dependencies": {
     "@better-auth/mongo-adapter": "^1.7.23",
+    "@gravity-ui/icons": "^2.24.0",
     "@heroui/react": "^3.2.7",
     "better-auth": "^1.7.23",
+    "mongodb": "^7.9.1",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "react-icons": "^5.7.0"
+    "react-icons": "^5.7.0",
+    "react-toastify": "^11.2.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
